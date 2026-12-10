@@ -1,0 +1,21 @@
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+*.pyo
+.env
+.venv/
+desktop.ini
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Build artefacts
+manuscript/
+Makefile
+
+# Raw data (athlete names + PII — deposited on Zenodo de-identified only)
+data/
+
+# Working folders (_*/, bundles/, *.tmp) are excluded per clone in
+# .git/info/exclude, not in this file.

@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the repository; the manuscript is under peer review and this file will be updated on acceptance."
+type: software
+title: "Analysis code: relative knee extensor torque, linear sprint, and change-of-direction performance in youth female soccer players"
+authors:
+  - family-names: Seffrin
+    given-names: Aldo
+    orcid: "https://orcid.org/0000-0001-8229-8565"
+  - family-names: "Kobal de Oliveira Alves Cardoso"
+    given-names: Ronaldo
+    orcid: "https://orcid.org/0000-0003-0243-2133"
+  - family-names: Azevedo
+    given-names: Paulo
+    orcid: "https://orcid.org/0000-0002-4293-9214"
+  - family-names: Fernandes
+    given-names: Rodrigo
+  - family-names: "Cal Abad"
+    given-names: "Cesar Cavinato"
+    orcid: "https://orcid.org/0000-0003-4988-5076"
+repository-code: "https://github.com/InteligenciaEsportiva-SESI/female-soccer-cod"
+license: MIT
+references:
+  - type: dataset
+    title: "De-identified dataset: relative knee extensor torque, sprint speed, and change-of-direction deficit in youth female soccer players"
+    authors:
+      - family-names: Seffrin
+        given-names: Aldo
+      - family-names: "Kobal de Oliveira Alves Cardoso"
+        given-names: Ronaldo
+      - family-names: Azevedo
+        given-names: Paulo
+      - family-names: Fernandes
+        given-names: Rodrigo
+      - family-names: "Cal Abad"
+        given-names: "Cesar Cavinato"
+    doi: 10.5281/zenodo.20274968
+    year: 2026
+    publisher:
+      name: Zenodo

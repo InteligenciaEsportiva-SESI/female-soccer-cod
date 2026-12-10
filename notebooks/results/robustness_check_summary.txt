@@ -1,0 +1,126 @@
+======================================================================
+Robustness Check — OLS continuous vs Bayesian sensitivity
+======================================================================
+
+Python: 3.12.13
+pandas: 3.0.3
+numpy: 2.4.6
+scipy: 1.17.1
+statsmodels: 0.14.6
+Seed: 42
+PyMC: 6.0.0
+ArviZ: 1.1.0
+
+Sample: n = 22 (isokinetic subsample)
+Outcomes: Sprint_20m_Best, CODD_Rel
+Predictors (z-standardised, population SD, ddof = 0): Rel_Peak_Ext_Torque, HQ_Ratio, RSI_DJ30
+Bayesian model: fitted on the z-scored outcome (β ~ N(0, 1), σ ~ HalfNormal(1), β0 ~ N(0, 10));
+posterior reported in the outcome's original units; intervals are 95 % HDIs.
+
+======================================================================
+Outcome: Sprint_20m_Best
+======================================================================
+OLS R²       = 0.612
+OLS Adj. R²  = 0.547
+Bayes R² med = 0.564  95% HDI [0.306, 0.770]
+
+Bayes probability of direction by coefficient:
+  Rel_Peak_Ext_Torque        median = -0.0998   pd = 0.9998
+  HQ_Ratio                   median = -0.0516   pd = 0.9636
+  RSI_DJ30                   median = -0.0360   pd = 0.9533
+
+Full OLS summary:
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:        Sprint_20m_Best   R-squared:                       0.612
+Model:                            OLS   Adj. R-squared:                  0.547
+Method:                 Least Squares   F-statistic:                     9.457
+Date:                Mon, 01 Jan 1900   Prob (F-statistic):           0.000569
+Time:                        00:00:00   Log-Likelihood:                 26.475
+No. Observations:                  22   AIC:                            -44.95
+Df Residuals:                      18   BIC:                            -40.59
+Df Model:                           3                                         
+Covariance Type:            nonrobust                                         
+=======================================================================================
+                          coef    std err          t      P>|t|      [0.025      0.975]
+---------------------------------------------------------------------------------------
+const                   3.3323      0.017    194.646      0.000       3.296       3.368
+Rel_Peak_Ext_Torque    -0.1056      0.025     -4.230      0.001      -0.158      -0.053
+HQ_Ratio               -0.0575      0.027     -2.135      0.047      -0.114      -0.001
+RSI_DJ30               -0.0377      0.021     -1.792      0.090      -0.082       0.006
+==============================================================================
+Omnibus:                        3.513   Durbin-Watson:                   2.478
+Prob(Omnibus):                  0.173   Jarque-Bera (JB):                2.585
+Skew:                          -0.837   Prob(JB):                        0.275
+Kurtosis:                       2.879   Cond. No.                         2.90
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+Shapiro–Wilk p: 0.0526
+Breusch–Pagan p: 0.2786
+
+Full Bayes posterior summary:
+                       mean     sd  median  hdi95_lb  hdi95_ub  ess_bulk  r_hat
+param                                                                          
+β0                   3.3324 0.0186  3.3327    3.2934    3.3672      6421 1.0002
+Rel_Peak_Ext_Torque -0.0999 0.0256 -0.0998   -0.1524   -0.0519      5601 1.0005
+HQ_Ratio            -0.0513 0.0276 -0.0516   -0.1085    0.0011      4870 1.0000
+RSI_DJ30            -0.0361 0.0221 -0.0360   -0.0813    0.0049      5734 1.0006
+σ                    0.0847 0.0152  0.0826    0.0578    0.1143      4368 1.0004
+
+Diagnostics: r̂_max = 1.0006, ESS_bulk_min = 4368, divergent = 0
+
+======================================================================
+Outcome: CODD_Rel
+======================================================================
+OLS R²       = 0.398
+OLS Adj. R²  = 0.298
+Bayes R² med = 0.361  95% HDI [0.091, 0.601]
+
+Bayes probability of direction by coefficient:
+  Rel_Peak_Ext_Torque        median = +4.8416   pd = 0.9914
+  HQ_Ratio                   median = +2.6724   pd = 0.8964
+  RSI_DJ30                   median = +1.9379   pd = 0.8756
+
+Full OLS summary:
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:               CODD_Rel   R-squared:                       0.398
+Model:                            OLS   Adj. R-squared:                  0.298
+Method:                 Least Squares   F-statistic:                     3.974
+Date:                Mon, 01 Jan 1900   Prob (F-statistic):             0.0246
+Time:                        00:00:00   Log-Likelihood:                -69.133
+No. Observations:                  22   AIC:                             146.3
+Df Residuals:                      18   BIC:                             150.6
+Df Model:                           3                                         
+Covariance Type:            nonrobust                                         
+=======================================================================================
+                          coef    std err          t      P>|t|      [0.025      0.975]
+---------------------------------------------------------------------------------------
+const                  63.7774      1.321     48.284      0.000      61.002      66.552
+Rel_Peak_Ext_Torque     5.3199      1.926      2.762      0.013       1.274       9.366
+HQ_Ratio                3.2289      2.078      1.554      0.138      -1.137       7.595
+RSI_DJ30                2.0763      1.622      1.280      0.217      -1.331       5.483
+==============================================================================
+Omnibus:                        0.413   Durbin-Watson:                   2.651
+Prob(Omnibus):                  0.813   Jarque-Bera (JB):                0.550
+Skew:                          -0.184   Prob(JB):                        0.759
+Kurtosis:                       2.318   Cond. No.                         2.90
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+Shapiro–Wilk p: 0.9500
+Breusch–Pagan p: 0.4290
+
+Full Bayes posterior summary:
+                       mean     sd  median  hdi95_lb  hdi95_ub  ess_bulk  r_hat
+param                                                                          
+β0                  63.7838 1.4047 63.7833   60.9782   66.4688      5817 1.0006
+Rel_Peak_Ext_Torque  4.8042 1.9548  4.8416    1.1027    8.7866      5001 1.0008
+HQ_Ratio             2.6503 2.1066  2.6724   -1.4335    6.7846      4857 1.0012
+RSI_DJ30             1.9083 1.6752  1.9379   -1.3313    5.2851      5704 1.0001
+σ                    6.4941 1.1324  6.3429    4.5638    8.7902      4723 1.0005
+
+Diagnostics: r̂_max = 1.0012, ESS_bulk_min = 4723, divergent = 0

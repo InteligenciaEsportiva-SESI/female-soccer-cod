@@ -1,0 +1,109 @@
+==============================================================================
+Coupling between relative CODD and sprint time
+==============================================================================
+
+Python: 3.12.13
+pandas: 3.0.3
+numpy: 2.4.6
+scipy: 1.17.1
+statsmodels: 0.14.6
+Seed: 42
+
+Sample: n = 22 (isokinetic subsample, same rows as the primary models)
+Predictors standardised to z (population SD); outcomes in original units.
+All models below are sensitivity analyses.
+
+==============================================================================
+Descriptives of the quantities involved
+==============================================================================
+  Sprint_20m_Best        mean =    3.332  SD =   0.119  CV =   3.6 %
+  ZigZag_Best            mean =    5.451  SD =   0.169  CV =   3.1 %
+  CODD_Abs               mean =    2.119  SD =   0.197  CV =   9.3 %
+  CODD_Rel               mean =   63.777  SD =   7.395  CV =  11.6 %
+  Rel_Peak_Ext_Torque    mean =    2.758  SD =   0.363  CV =  13.2 %
+
+==============================================================================
+Correlations (Fisher-z 95 % CI)
+==============================================================================
+  zero-order r(Rel_Peak_Ext_Torque, Sprint_20m_Best) = -0.700 [-0.866, -0.395]  p = 0.0003
+  zero-order r(Rel_Peak_Ext_Torque, ZigZag_Best) = -0.013 [-0.432, +0.411]  p = 0.9548
+  zero-order r(Rel_Peak_Ext_Torque, CODD_Abs) = +0.412 [-0.011, +0.711]  p = 0.0564
+  zero-order r(Rel_Peak_Ext_Torque, CODD_Rel) = +0.547 [+0.163, +0.787]  p = 0.0084
+  zero-order r(Sprint_20m_Best, ZigZag_Best) = +0.096 [-0.340, +0.497]  p = 0.6715
+  zero-order r(Sprint_20m_Best, CODD_Abs) = -0.523 [-0.774, -0.130]  p = 0.0125
+  zero-order r(Sprint_20m_Best, CODD_Rel) = -0.730 [-0.880, -0.445]  p = 0.0001
+  zero-order r(ZigZag_Best, CODD_Abs) = +0.798 [+0.568, +0.913]  p = 0.0000
+  zero-order r(ZigZag_Best, CODD_Rel) = +0.610 [+0.253, +0.820]  p = 0.0026
+  partial    r(Rel_Peak_Ext_Torque, ZigZag_Best | Sprint_20m_Best) = +0.076 [-0.368, +0.492]  p = 0.7426
+  partial    r(Rel_Peak_Ext_Torque, CODD_Abs | Sprint_20m_Best) = +0.076 [-0.368, +0.492]  p = 0.7426
+  partial    r(Rel_Peak_Ext_Torque, CODD_Rel | Sprint_20m_Best) = +0.075 [-0.369, +0.491]  p = 0.7465
+  Note: the partial correlation of torque with absolute CODD given sprint time equals
+  the one with zigzag time given sprint time by algebra (absolute CODD = zigzag − sprint).
+
+==============================================================================
+Model A1: ZigZag_Best ~ Sprint_20m_Best + Rel_Peak_Ext_Torque + HQ_Ratio + RSI_DJ30
+==============================================================================
+  n = 22   R² = 0.033   adj. R² = -0.194   F(4,17) = 0.147, p = 0.9620
+    param                    estimate       SE  95% CI lower  95% CI upper        p  std beta
+    const                     +5.4514   0.0393       +5.3684       +5.5344   0.0000          
+    Sprint_20m_Best           +0.0456   0.0631       -0.0876       +0.1788   0.4799    +0.276
+    Rel_Peak_Ext_Torque       +0.0460   0.0810       -0.1248       +0.2169   0.5771    +0.279
+    HQ_Ratio                  +0.0371   0.0693       -0.1091       +0.1833   0.5995    +0.225
+    RSI_DJ30                  +0.0226   0.0524       -0.0880       +0.1332   0.6715    +0.137
+  Shapiro–Wilk p = 0.4286; Breusch–Pagan p = 0.0887; Durbin–Watson = 2.110; max Cook's D = 0.272
+  VIF: Sprint_20m_Best = 2.58; Rel_Peak_Ext_Torque = 4.24; HQ_Ratio = 3.10; RSI_DJ30 = 1.78
+
+==============================================================================
+Model A1b: ZigZag_Best ~ Sprint_20m_Best + Rel_Peak_Ext_Torque
+==============================================================================
+  n = 22   R² = 0.015   adj. R² = -0.089   F(2,19) = 0.144, p = 0.8668
+    param                    estimate       SE  95% CI lower  95% CI upper        p  std beta
+    const                     +5.4514   0.0376       +5.3727       +5.5300   0.0000          
+    Sprint_20m_Best           +0.0281   0.0526       -0.0820       +0.1381   0.5997    +0.170
+    Rel_Peak_Ext_Torque       +0.0175   0.0526       -0.0925       +0.1276   0.7426    +0.106
+  Shapiro–Wilk p = 0.6623; Breusch–Pagan p = 0.6865; Durbin–Watson = 2.090; max Cook's D = 0.276
+  VIF: Sprint_20m_Best = 1.96; Rel_Peak_Ext_Torque = 1.96
+
+==============================================================================
+Model A2a: CODD_Abs ~ Rel_Peak_Ext_Torque + HQ_Ratio + RSI_DJ30
+==============================================================================
+  n = 22   R² = 0.239   adj. R² = 0.112   F(3,18) = 1.881, p = 0.1691
+    param                    estimate       SE  95% CI lower  95% CI upper        p  std beta
+    const                     +2.1191   0.0396       +2.0358       +2.2023   0.0000          
+    Rel_Peak_Ext_Torque       +0.1103   0.0578       -0.0110       +0.2317   0.0722    +0.573
+    HQ_Ratio                  +0.0721   0.0623       -0.0589       +0.2031   0.2627    +0.374
+    RSI_DJ30                  +0.0456   0.0486       -0.0567       +0.1478   0.3615    +0.236
+  Shapiro–Wilk p = 0.2761; Breusch–Pagan p = 0.1402; Durbin–Watson = 2.378; max Cook's D = 0.360
+  VIF: Rel_Peak_Ext_Torque = 2.13; HQ_Ratio = 2.48; RSI_DJ30 = 1.51
+
+==============================================================================
+Model A2b: CODD_Abs ~ Sprint_20m_Best + Rel_Peak_Ext_Torque + HQ_Ratio + RSI_DJ30
+==============================================================================
+  n = 22   R² = 0.291   adj. R² = 0.125   F(4,17) = 1.747, p = 0.1862
+    param                    estimate       SE  95% CI lower  95% CI upper        p  std beta
+    const                     +2.1191   0.0393       +2.0361       +2.2021   0.0000          
+    Sprint_20m_Best           -0.0710   0.0631       -0.2042       +0.0622   0.2766    -0.368
+    Rel_Peak_Ext_Torque       +0.0460   0.0810       -0.1248       +0.2169   0.5771    +0.239
+    HQ_Ratio                  +0.0371   0.0693       -0.1091       +0.1833   0.5995    +0.192
+    RSI_DJ30                  +0.0226   0.0524       -0.0880       +0.1332   0.6715    +0.117
+  Shapiro–Wilk p = 0.4286; Breusch–Pagan p = 0.0887; Durbin–Watson = 2.110; max Cook's D = 0.272
+  VIF: Sprint_20m_Best = 2.58; Rel_Peak_Ext_Torque = 4.24; HQ_Ratio = 3.10; RSI_DJ30 = 1.78
+
+==============================================================================
+Model A2c: CODD_Rel ~ Sprint_20m_Best + Rel_Peak_Ext_Torque + HQ_Ratio + RSI_DJ30
+==============================================================================
+  n = 22   R² = 0.543   adj. R² = 0.435   F(4,17) = 5.048, p = 0.0072
+    param                    estimate       SE  95% CI lower  95% CI upper        p  std beta
+    const                    +63.7774   1.1848      +61.2778      +66.2770   0.0000          
+    Sprint_20m_Best           -4.4080   1.9016       -8.4200       -0.3960   0.0332    -0.610
+    Rel_Peak_Ext_Torque       +1.3279   2.4391       -3.8182       +6.4740   0.5932    +0.184
+    HQ_Ratio                  +1.0547   2.0867       -3.3479       +5.4573   0.6197    +0.146
+    RSI_DJ30                  +0.6521   1.5790       -2.6793       +3.9836   0.6848    +0.090
+  Shapiro–Wilk p = 0.3597; Breusch–Pagan p = 0.0996; Durbin–Watson = 2.156; max Cook's D = 0.284
+  VIF: Sprint_20m_Best = 2.58; Rel_Peak_Ext_Torque = 4.24; HQ_Ratio = 3.10; RSI_DJ30 = 1.78
+
+==============================================================================
+Algebraic check
+==============================================================================
+  Largest difference between A1 and A2b coefficients (non-sprint terms): 2.64e-16
+  (expected to be zero up to rounding: A2b is A1 with sprint time subtracted from the outcome)

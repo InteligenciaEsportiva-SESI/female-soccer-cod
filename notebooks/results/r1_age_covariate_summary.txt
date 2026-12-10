@@ -1,0 +1,76 @@
+==============================================================================
+Chronological age as a covariate
+==============================================================================
+
+Python: 3.12.13
+pandas: 3.0.3
+numpy: 2.4.6
+scipy: 1.17.1
+statsmodels: 0.14.6
+Seed: 42
+PyMC: 6.0.0
+ArviZ: 1.1.0
+
+Sample: n = 22 (isokinetic subsample). All predictors, age included, standardised to z
+with the population SD (ddof = 0). Sensitivity analysis: five parameters on 22 observations.
+Bayesian arm, both columns: fitted on the z-scored outcome (β ~ N(0, 1), σ ~ HalfNormal(1)),
+reported in original units. Its 'main' column is the primary Bayesian model of
+robustness_check (the 'primary' setting of r1_prior_sensitivity).
+
+==============================================================================
+Outcome: Sprint_20m_Best
+==============================================================================
+  main          OLS R² = 0.612, adj. R² = 0.547; Bayes R² median = 0.564; r̂ max = 1.0006, ESS min = 4368, divergent = 0
+  age-adjusted  OLS R² = 0.614, adj. R² = 0.523; Bayes R² median = 0.556; r̂ max = 1.0012, ESS min = 4993, divergent = 0
+
+  OLS: β [95 % CI] p
+  param                  main                                     age-adjusted                            
+  Rel_Peak_Ext_Torque    -0.106 [-0.158, -0.053] p=0.001          -0.107 [-0.162, -0.052] p=0.001         
+  HQ_Ratio               -0.058 [-0.114, -0.001] p=0.047          -0.059 [-0.117, +0.000] p=0.051         
+  RSI_DJ30               -0.038 [-0.082, +0.006] p=0.090          -0.036 [-0.083, +0.012] p=0.133         
+  Age                    —                                        +0.006 [-0.034, +0.046] p=0.753         
+
+  Bayes (standardised outcome): median [95 % HDI] pd
+  param                  main                                     age-adjusted                            
+  Rel_Peak_Ext_Torque    -0.100 [-0.152, -0.052] pd=0.9998        -0.100 [-0.149, -0.044] pd=0.9995       
+  HQ_Ratio               -0.052 [-0.108, +0.001] pd=0.9636        -0.051 [-0.108, +0.004] pd=0.9645       
+  RSI_DJ30               -0.036 [-0.081, +0.005] pd=0.9533        -0.034 [-0.082, +0.011] pd=0.9309       
+  Age                    —                                        +0.005 [-0.034, +0.044] pd=0.6102       
+
+==============================================================================
+Outcome: CODD_Rel
+==============================================================================
+  main          OLS R² = 0.398, adj. R² = 0.298; Bayes R² median = 0.361; r̂ max = 1.0012, ESS min = 4723, divergent = 0
+  age-adjusted  OLS R² = 0.501, adj. R² = 0.384; Bayes R² median = 0.461; r̂ max = 1.0011, ESS min = 4708, divergent = 0
+
+  OLS: β [95 % CI] p
+  param                  main                                     age-adjusted                            
+  Rel_Peak_Ext_Torque    +5.320 [+1.274, +9.366] p=0.013          +4.711 [+0.844, +8.579] p=0.020         
+  HQ_Ratio               +3.229 [-1.137, +7.595] p=0.138          +2.777 [-1.362, +6.916] p=0.175         
+  RSI_DJ30               +2.076 [-1.331, +5.483] p=0.217          +2.936 [-0.412, +6.284] p=0.082         
+  Age                    —                                        +2.499 [-0.315, +5.313] p=0.078         
+
+  Bayes (standardised outcome): median [95 % HDI] pd
+  param                  main                                     age-adjusted                            
+  Rel_Peak_Ext_Torque    +4.842 [+1.103, +8.787] pd=0.9914        +4.396 [+0.579, +7.954] pd=0.9864       
+  HQ_Ratio               +2.672 [-1.434, +6.785] pd=0.8964        +2.391 [-1.611, +6.111] pd=0.8881       
+  RSI_DJ30               +1.938 [-1.331, +5.285] pd=0.8756        +2.796 [-0.680, +5.753] pd=0.9540       
+  Age                    —                                        +2.456 [-0.417, +5.069] pd=0.9565       
+
+==============================================================================
+Zigzag time ~ sprint time + relative extensor torque + age (OLS)
+==============================================================================
+  R² = 0.220, adj. R² = 0.089
+  Sprint_20m_Best        +0.0188 [-0.0826, +0.1203] p=0.7011
+  Rel_Peak_Ext_Torque    +0.0147 [-0.0863, +0.1158] p=0.7629
+  Age                    +0.0750 [+0.0025, +0.1475] p=0.0435
+
+==============================================================================
+Correlations of age within the tested group (Fisher-z 95 % CI)
+==============================================================================
+  r(Age, Rel_Peak_Ext_Torque ) = -0.049 [-0.461, +0.380]  p = 0.8284
+  r(Age, HQ_Ratio            ) = +0.202 [-0.240, +0.575]  p = 0.3671
+  r(Age, RSI_DJ30            ) = -0.334 [-0.662, +0.102]  p = 0.1293
+  r(Age, Sprint_20m_Best     ) = +0.097 [-0.338, +0.498]  p = 0.6670
+  r(Age, CODD_Rel            ) = +0.256 [-0.186, +0.612]  p = 0.2501
+  r(Age, ZigZag_Best         ) = +0.461 [+0.049, +0.739]  p = 0.0307

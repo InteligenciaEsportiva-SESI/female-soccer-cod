@@ -1,0 +1,118 @@
+==============================================================================
+Predictors, alternative specifications, asymmetry
+==============================================================================
+
+Python: 3.12.13
+pandas: 3.0.3
+numpy: 2.4.6
+scipy: 1.17.1
+statsmodels: 0.14.6
+Seed: 42
+
+Sample: n = 22 (isokinetic subsample). Sensitivity analyses.
+Predictors standardised to z with the population SD (ddof = 0); outcomes in original units.
+
+==============================================================================
+Correlations (Fisher-z 95 % CI)
+==============================================================================
+  r(Rel_Peak_Ext_Torque, HQ_Ratio) = -0.725 [-0.878, -0.437]  p = 0.0001
+  r(Rel_Peak_Ext_Torque, RSI_DJ30) = +0.470 [+0.060, +0.744]  p = 0.0274
+  r(Rel_Peak_Ext_Torque, Rel_Peak_Flx_Torque) = +0.462 [+0.050, +0.740]  p = 0.0303
+  r(Rel_Peak_Ext_Torque, Rel_Peak_Ext_Torque_240) = +0.893 [+0.757, +0.955]  p = 0.0000
+  r(Rel_Peak_Ext_Torque, HQ_Ratio_240) = -0.694 [-0.863, -0.386]  p = 0.0003
+  r(HQ_Ratio, RSI_DJ30) = -0.575 [-0.802, -0.203]  p = 0.0051
+  r(HQ_Ratio, Rel_Peak_Flx_Torque) = +0.267 [-0.174, +0.619]  p = 0.2302
+  r(HQ_Ratio, Rel_Peak_Ext_Torque_240) = -0.717 [-0.874, -0.423]  p = 0.0002
+  r(HQ_Ratio, HQ_Ratio_240) = +0.705 [+0.403, +0.868]  p = 0.0002
+  r(RSI_DJ30, Rel_Peak_Flx_Torque) = -0.079 [-0.485, +0.354]  p = 0.7263
+  r(RSI_DJ30, Rel_Peak_Ext_Torque_240) = +0.574 [+0.201, +0.802]  p = 0.0052
+  r(RSI_DJ30, HQ_Ratio_240) = -0.529 [-0.777, -0.138]  p = 0.0113
+  r(Rel_Peak_Flx_Torque, Rel_Peak_Ext_Torque_240) = +0.350 [-0.084, +0.673]  p = 0.1099
+  r(Rel_Peak_Flx_Torque, HQ_Ratio_240) = -0.049 [-0.461, +0.381]  p = 0.8300
+  r(Rel_Peak_Ext_Torque_240, HQ_Ratio_240) = -0.802 [-0.914, -0.574]  p = 0.0000
+  r(HQ_Ratio, Sprint_20m_Best) = +0.349 [-0.085, +0.672]  p = 0.1114
+  r(HQ_Ratio, ZigZag_Best) = +0.040 [-0.388, +0.454]  p = 0.8596
+  r(HQ_Ratio, CODD_Rel) = -0.252 [-0.609, +0.190]  p = 0.2578
+  r(Rel_Peak_Flx_Torque, Sprint_20m_Best) = -0.556 [-0.792, -0.176]  p = 0.0072
+  r(Rel_Peak_Flx_Torque, ZigZag_Best) = -0.027 [-0.443, +0.399]  p = 0.9060
+  r(Rel_Peak_Flx_Torque, CODD_Rel) = +0.421 [-0.000, +0.716]  p = 0.0508
+  r(HQ_Ratio_240, Sprint_20m_Best) = +0.507 [+0.109, +0.765]  p = 0.0160
+  r(HQ_Ratio_240, ZigZag_Best) = -0.018 [-0.436, +0.407]  p = 0.9365
+  r(HQ_Ratio_240, CODD_Rel) = -0.413 [-0.711, +0.010]  p = 0.0560
+  r(Rel_Peak_Ext_Torque_240, Sprint_20m_Best) = -0.806 [-0.916, -0.582]  p = 0.0000
+  r(Rel_Peak_Ext_Torque_240, ZigZag_Best) = -0.180 [-0.559, +0.262]  p = 0.4235
+  r(Rel_Peak_Ext_Torque_240, CODD_Rel) = +0.518 [+0.124, +0.771]  p = 0.0135
+
+==============================================================================
+Model set 'primary': Sprint_20m_Best ~ Rel_Peak_Ext_Torque + HQ_Ratio + RSI_DJ30
+==============================================================================
+  n = 22   R² = 0.612   adj. R² = 0.547   F p = 0.0006
+    Rel_Peak_Ext_Torque        -0.1056 [-0.1580, -0.0531]  p = 0.0005  VIF = 2.13
+    HQ_Ratio                   -0.0575 [-0.1141, -0.0009]  p = 0.0468  VIF = 2.48
+    RSI_DJ30                   -0.0377 [-0.0818, +0.0065]  p = 0.0900  VIF = 1.51
+  Shapiro–Wilk p = 0.0526; Breusch–Pagan p = 0.2786; max Cook's D = 0.605
+
+==============================================================================
+Model set 'primary': CODD_Rel ~ Rel_Peak_Ext_Torque + HQ_Ratio + RSI_DJ30
+==============================================================================
+  n = 22   R² = 0.398   adj. R² = 0.298   F p = 0.0246
+    Rel_Peak_Ext_Torque        +5.3199 [+1.2740, +9.3658]  p = 0.0128  VIF = 2.13
+    HQ_Ratio                   +3.2289 [-1.1372, +7.5951]  p = 0.1377  VIF = 2.48
+    RSI_DJ30                   +2.0763 [-1.3307, +5.4834]  p = 0.2167  VIF = 1.51
+  Shapiro–Wilk p = 0.9500; Breusch–Pagan p = 0.4290; max Cook's D = 0.336
+
+==============================================================================
+Model set 'flexor': Sprint_20m_Best ~ Rel_Peak_Ext_Torque + Rel_Peak_Flx_Torque + RSI_DJ30
+==============================================================================
+  n = 22   R² = 0.634   adj. R² = 0.573   F p = 0.0003
+    Rel_Peak_Ext_Torque        -0.0405 [-0.0886, +0.0076]  p = 0.0936  VIF = 1.89
+    Rel_Peak_Flx_Torque        -0.0492 [-0.0918, -0.0066]  p = 0.0258  VIF = 1.48
+    RSI_DJ30                   -0.0391 [-0.0818, +0.0037]  p = 0.0710  VIF = 1.50
+  Shapiro–Wilk p = 0.0551; Breusch–Pagan p = 0.4396; max Cook's D = 0.596
+
+==============================================================================
+Model set 'flexor': CODD_Rel ~ Rel_Peak_Ext_Torque + Rel_Peak_Flx_Torque + RSI_DJ30
+==============================================================================
+  n = 22   R² = 0.386   adj. R² = 0.283   F p = 0.0294
+    Rel_Peak_Ext_Torque        +1.9680 [-1.8899, +5.8260]  p = 0.2980  VIF = 1.89
+    Rel_Peak_Flx_Torque        +2.2913 [-1.1255, +5.7081]  p = 0.1759  VIF = 1.48
+    RSI_DJ30                   +1.9749 [-1.4570, +5.4068]  p = 0.2423  VIF = 1.50
+  Shapiro–Wilk p = 0.9222; Breusch–Pagan p = 0.3355; max Cook's D = 0.448
+
+==============================================================================
+Model set '240': Sprint_20m_Best ~ Rel_Peak_Ext_Torque_240 + HQ_Ratio_240 + RSI_DJ30
+==============================================================================
+  n = 22   R² = 0.705   adj. R² = 0.655   F p = 0.0001
+    Rel_Peak_Ext_Torque_240    -0.1281 [-0.1830, -0.0732]  p = 0.0001  VIF = 3.06
+    HQ_Ratio_240               -0.0463 [-0.0993, +0.0067]  p = 0.0830  VIF = 2.85
+    RSI_DJ30                   -0.0052 [-0.0439, +0.0335]  p = 0.7816  VIF = 1.52
+  Shapiro–Wilk p = 0.8998; Breusch–Pagan p = 0.5221; max Cook's D = 0.354
+
+==============================================================================
+Model set '240': CODD_Rel ~ Rel_Peak_Ext_Torque_240 + HQ_Ratio_240 + RSI_DJ30
+==============================================================================
+  n = 22   R² = 0.278   adj. R² = 0.158   F p = 0.1104
+    Rel_Peak_Ext_Torque_240    +3.4188 [-1.9016, +8.7393]  p = 0.1937  VIF = 3.06
+    HQ_Ratio_240               +0.2156 [-4.9195, +5.3507]  p = 0.9307  VIF = 2.85
+    RSI_DJ30                   +0.8700 [-2.8793, +4.6193]  p = 0.6318  VIF = 1.52
+  Shapiro–Wilk p = 0.5090; Breusch–Pagan p = 0.4583; max Cook's D = 0.411
+
+==============================================================================
+Bilateral asymmetry indices (%)
+==============================================================================
+  Bilateral_Asym_Ext_60: mean = 6.7, SD = 5.0, median = 5.3, range 0.4 to 19.2; above 10 %: 4 of 22; above 15 %: 2 of 22
+      r with Sprint_20m_Best  = -0.182 [-0.561, +0.259]  p = 0.4173
+      r with ZigZag_Best      = -0.152 [-0.539, +0.288]  p = 0.4996
+      r with CODD_Rel         = +0.042 [-0.386, +0.456]  p = 0.8524
+  Bilateral_Asym_Flx_60: mean = 8.1, SD = 5.3, median = 8.2, range 0.2 to 19.6; above 10 %: 9 of 22; above 15 %: 2 of 22
+      r with Sprint_20m_Best  = +0.361 [-0.072, +0.679]  p = 0.0990
+      r with ZigZag_Best      = +0.129 [-0.310, +0.522]  p = 0.5679
+      r with CODD_Rel         = -0.194 [-0.569, +0.248]  p = 0.3872
+  Bilateral_Asym_Ext_240: mean = 5.5, SD = 3.4, median = 4.9, range 0.9 to 12.0; above 10 %: 2 of 22; above 15 %: 0 of 22
+      r with Sprint_20m_Best  = -0.071 [-0.478, +0.361]  p = 0.7527
+      r with ZigZag_Best      = +0.186 [-0.255, +0.564]  p = 0.4066
+      r with CODD_Rel         = +0.186 [-0.255, +0.564]  p = 0.4061
+  Bilateral_Asym_Flx_240: mean = 10.2, SD = 6.0, median = 9.8, range 1.4 to 22.0; above 10 %: 10 of 22; above 15 %: 5 of 22
+      r with Sprint_20m_Best  = +0.248 [-0.194, +0.606]  p = 0.2664
+      r with ZigZag_Best      = +0.003 [-0.419, +0.424]  p = 0.9907
+      r with CODD_Rel         = -0.205 [-0.577, +0.237]  p = 0.3606
