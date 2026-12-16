@@ -12,7 +12,7 @@ Manuscript under peer review (second revision).
 
 1. **Aldo Seffrin** — SESI-SP — SESI Sport Program, São Paulo, Brazil. ORCID: [0000-0001-8229-8565](https://orcid.org/0000-0001-8229-8565)
 2. **Ronaldo Kobal de Oliveira Alves Cardoso** — Brazilian Football Confederation (CBF), Rio de Janeiro, Brazil. ORCID: [0000-0003-0243-2133](https://orcid.org/0000-0003-0243-2133)
-3. **Paulo Azevedo** — Federal University of São Paulo (UNIFESP), Santos, Brazil. ORCID: [0000-0002-4293-9214](https://orcid.org/0000-0002-4293-9214)
+3. **Paulo Henrique Silva Marques de Azevedo** — Federal University of São Paulo (UNIFESP), Santos, Brazil. ORCID: [0000-0002-4293-9214](https://orcid.org/0000-0002-4293-9214)
 4. **Rodrigo Fernandes** — SESI-SP — SESI Sport Program, São Paulo, Brazil
 5. **Cesar Cavinato Cal Abad** — SESI-SP — SESI Sport Program, São Paulo, Brazil *(corresponding author — cesar.abad@sesisp.org.br)*. ORCID: [0000-0003-4988-5076](https://orcid.org/0000-0003-4988-5076)
 
