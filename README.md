@@ -6,7 +6,7 @@ This repository hosts the statistical analysis code, generated figures, and supp
 
 ## Status
 
-Manuscript under peer review (first revision).
+Manuscript under peer review (second revision).
 
 ## Authors
 
@@ -37,7 +37,7 @@ female-soccer-cod/
 ├── notebooks/                    # Analysis pipeline
 │   ├── data_prep.py                  # Shared data loader + derived variables
 │   ├── _common.py                    # Shared constants + helpers
-│   ├── reliability.py                # Test–retest reliability (ICC, CV%)
+│   ├── reliability.py                # Within-session reliability (ICC, CV%)
 │   ├── descriptives.py               # Descriptive statistics + sample profile
 │   ├── inferential.py                # Pearson correlations + primary regression models
 │   ├── robustness_check.py           # Primary models by OLS + Bayesian regression
@@ -99,7 +99,7 @@ female-soccer-cod/
 
 The pipeline is broken into small, single-purpose modules. Predictors are standardised to z-scores with the population SD (denominator n) throughout.
 
-- **`reliability.py`** — test–retest reliability for the field battery (Supplementary Table S1). Reports ICC(3,1) (two-way mixed, consistency, single rater), within-subject CV%, and SEM. Includes relative CODD computed trial by trial.
+- **`reliability.py`** — within-session reliability of the field battery, from the two trials of each test (Supplementary Table S1). Reports ICC(3,1) (two-way mixed, consistency, single rater) with its 95% confidence interval, within-subject CV%, and SEM. Includes relative CODD computed trial by trial.
 - **`descriptives.py`** — descriptive statistics for the isokinetic analytical group (n = 22; Table 1) and the broader field battery cohort (n = 43; Table 2): mean, SD, t-based 95% CI, Shapiro–Wilk normality.
 - **`inferential.py`** — Pearson correlations (Table 3) and the two primary multiple linear regression models with all three mechanical predictors retained (Tables 4 and 5), plus a descriptive median-split comparison (Supplementary Table S2).
 - **`robustness_check.py`** — the primary models by least squares and by Bayesian regression in PyMC (NUTS, 4 chains × 2000 draws + 1000 tune, target_accept = 0.95, seed = 42). The outcome is standardised before fitting, so the weakly informative priors have the same meaning for both outcomes, and posterior estimates are converted back to the original units (Supplementary Section S4).

@@ -1,5 +1,9 @@
-"""Test–retest reliability of field performance measures
+"""Within-session reliability of field performance measures
 (Supplementary Table S1).
+
+The two trials of each test were performed in the same session; no test was
+repeated on a separate day, so these are not between-session (test–retest)
+estimates.
 
 Computes ICC(3,1) (two-way mixed, consistency), CV% (mean of within-subject
 coefficients of variation), and SEM (SD_pooled · sqrt(1 − ICC)) for every
@@ -100,7 +104,7 @@ def run() -> pd.DataFrame:
 
 def write_outputs(results: pd.DataFrame, n_field: int) -> None:
     lines = ["=" * 70]
-    lines.append("Test–Retest Reliability — Field Sample")
+    lines.append("Within-Session Reliability (two trials, same session) — Field Sample")
     lines.append("=" * 70)
     lines.append("")
     lines.append(build_file_header({"pingouin": pg.__version__}).rstrip())
@@ -124,7 +128,7 @@ if __name__ == "__main__":
 
     results = run()
     print()
-    print("=== Test–Retest Reliability (Field Sample) ===")
+    print("=== Within-Session Reliability (Field Sample) ===")
     print(results.to_string(index=False))
     print()
 

@@ -1,5 +1,5 @@
 ======================================================================
-Test–Retest Reliability — Field Sample
+Within-Session Reliability (two trials, same session) — Field Sample
 ======================================================================
 
 Python: 3.12.13
